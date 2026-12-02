@@ -12,6 +12,12 @@ func configurar(p: Powerup) -> void:
 	powerup = p
 	$Sprite2D.texture = p.icona
 	$Sprite2D.modulate = p.color
+	if p.icona == null:
+		return
+	# Los iconos de armas son grandes (512 px): se ajustan al tamaño de un pickup
+	var mida := p.icona.get_size()
+	if mida.x > 64.0 or mida.y > 64.0:
+		$Sprite2D.scale = Vector2.ONE * (18.0 / maxf(mida.x, mida.y))
 
 func _ready() -> void:
 	add_to_group("wrappable")                       # el jugador lo recoloca como a los enemigos

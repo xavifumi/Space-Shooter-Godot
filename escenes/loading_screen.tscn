@@ -95,6 +95,7 @@ shader_parameter/progress = 0.0
 shader_parameter/progress_bias = Vector2(10, 10)
 
 [node name="LoadingScreen" type="CanvasLayer" unique_id=2116735261]
+layer = 128
 script = ExtResource("1_ee6ww")
 
 [node name="Panel" type="Panel" parent="." unique_id=2111788589]

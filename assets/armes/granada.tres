@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ArmaGranada" format=3]
+
+[ext_resource type="Script" path="res://assets/armes/arma_granada.gd" id="1_granada"]
+[ext_resource type="Texture2D" path="res://assets/icones/cannon-ball.png" id="2_icona"]
+
+[resource]
+script = ExtResource("1_granada")
+nom = "Granades"
+icona = ExtResource("2_icona")
+mult_dany = 4.0
+temps_recarrega = 1.2
+color = Color(0.6, 1, 0.3, 1)
+durabilitat = 10.0
+cost_per_us = 1.0
+radi_explosio = 90.0
+vel_inicial = 330.0
+friccio = 210.0
