@@ -1,14 +1,12 @@
-[gd_resource type="Resource" script_class="ArmaLaser" format=3]
+[gd_resource type="Resource" script_class="ArmaLaser" format=3 uid="uid://c3xa5c2wruoe6"]
 
-[ext_resource type="Script" path="res://assets/armes/arma_laser.gd" id="1_laser"]
-[ext_resource type="Texture2D" path="res://assets/spark.png" id="2_icona"]
+[ext_resource type="Script" uid="uid://b58avt03hlsxi" path="res://assets/armes/arma_laser.gd" id="1_laser"]
+[ext_resource type="Texture2D" uid="uid://b4eivixs3nn3n" path="res://assets/spark.png" id="2_icona"]
 
 [resource]
 script = ExtResource("1_laser")
 nom = "Làser"
 icona = ExtResource("2_icona")
-mult_dany = 1.0
 temps_recarrega = 0.12
 color = Color(1, 0.25, 0.35, 1)
-durabilitat = 160.0
-cost_per_us = 1.0
+durabilitat = 50.0
