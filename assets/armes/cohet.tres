@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ArmaCohet" format=3]
+
+[ext_resource type="Script" path="res://assets/armes/arma_cohet.gd" id="1_cohet"]
+[ext_resource type="Texture2D" path="res://assets/icones/rocket-thruster.png" id="2_icona"]
+
+[resource]
+script = ExtResource("1_cohet")
+nom = "Cohets"
+icona = ExtResource("2_icona")
+mult_dany = 3.0
+temps_recarrega = 0.7
+color = Color(1, 0.6, 0.15, 1)
+durabilitat = 14.0
+cost_per_us = 1.0
+radi_explosio = 42.0

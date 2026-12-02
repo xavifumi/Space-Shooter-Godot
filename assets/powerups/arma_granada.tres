@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Powerup" format=3]
+
+[ext_resource type="Script" path="res://assets/powerup.gd" id="1_pu"]
+[ext_resource type="Texture2D" path="res://assets/icones/cannon-ball.png" id="2_icona"]
+[ext_resource type="Resource" path="res://assets/armes/granada.tres" id="3_arma"]
+
+[resource]
+script = ExtResource("1_pu")
+nom = "Granades"
+icona = ExtResource("2_icona")
+tipus = 1
+arma = ExtResource("3_arma")
+color = Color(0.6, 1, 0.3, 1)

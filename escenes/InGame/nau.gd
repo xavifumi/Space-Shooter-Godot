@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export var dash_speed := 3000.0
 @export var max_speed := 200.0
-@export var arma_base: Arma          # arrastra aquí res://armes/laser.tres en el Inspector
+@export var arma_base: Arma          # arma del slot 0 (infinita); por defecto res://assets/armes/base.tres
 var actual_speed : float
 var steering_factor := 3.0
 var actual_damage : int
@@ -28,8 +28,7 @@ var pantalla
 var fx
 var colisio
 @onready var animation_player = $AnimationPlayer
-var arma: Arma
-var _timer_arma: Timer
+var inventari: InventariArmes
 #@onready var Fake3D = $SpriteStack2D
 
 const CAPA_JUGADOR := 1
@@ -66,16 +65,14 @@ func _ready() -> void:
 	_set_health(health)
 	actual_damage = 1
 
-	# Arma inicial (si no la has asignado en el Inspector, intenta cargarla por ruta)
+	# Inventario de armas: el slot 0 es siempre el arma base
 	if arma_base == null:
-		arma_base = load("res://armes/laser.tres")
-	arma = arma_base
+		arma_base = load("res://assets/armes/base.tres")
+	inventari = InventariArmes.new()
+	add_child(inventari)
+	inventari.configurar(self, arma_base)
+	inventari.canviat.connect(_on_inventari_canviat)
 
-	_timer_arma = Timer.new()
-	_timer_arma.one_shot = true
-	_timer_arma.timeout.connect(func(): arma = arma_base)
-	add_child(_timer_arma)
-	
 	ear_base_l = ear_l.rotation
 	ear_base_r = ear_r.rotation
 	sprite.texture = $SubViewport.get_texture()   # no hace falta si ya la asignaste en el editor
@@ -225,14 +222,7 @@ func aplicar_powerup(p: Powerup) -> void:
 			health = mini(health + p.valor, max_vida)
 			_animar_barra(health)
 		Powerup.Tipus.ARMA:
-			if p.arma == null:
-				return
-			arma = p.arma
-			if p.durada > 0.0:
-				_timer_arma.start(p.durada)
-			else:
-				arma_base = p.arma
-				_timer_arma.stop()
+			inventari.afegir(p.arma)
 
 
 func _set_ghost(actiu: bool) -> void:
@@ -263,29 +253,22 @@ func dash():
 func shoot():
 	if dead:
 		return
-	if arma == null:
-		arma = arma_base
-	if arma == null:
-		push_error("El jugador no tiene arma asignada (arma_base)")
-		return
-
-	const BULLET = preload("res://escenes/InGame/bala.tscn")
-	var n := arma.bales + roundi(SistemaMillores.valor(&"bales_extra", 0))
+	var arma := inventari.arma_actual()
 	var angulo := get_local_mouse_position().angle() + PI / 2
-	for i in n:
-		var offset := 0.0 if n == 1 else lerpf(-arma.dispersio * 0.5, arma.dispersio * 0.5, float(i) / (n - 1))
-		var b = BULLET.instantiate()
-		b.DAMAGE = maxi(1, roundi(SistemaMillores.valor(&"damage", actual_damage) * arma.mult_dany))
-		b.position = position
-		b.rotation = angulo + offset
-		b.change_color(arma.color)
-		b.set_collision_mask_value(2, true)
-		add_sibling(b)
+	arma.disparar(self, angulo)
 	if arma.so:
 		fx.stream = arma.so
 		fx.play()
 	reloading = true
 	reload.start(SistemaMillores.valor(&"reload_time", arma.temps_recarrega))
+	inventari.gastar(arma.cost_per_us)    # si se rompe, vuelve el arma base
+
+
+func _on_inventari_canviat() -> void:
+	# Pequeño retardo al cambiar de arma para que no sirva de "cancelar recarga"
+	if not reloading:
+		reloading = true
+		reload.start(0.15)
 
 
 func take_damage(amount : int) -> void:
