@@ -86,4 +86,5 @@ ui_down={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.0552499, 0.0752321, 0.126622, 1)
